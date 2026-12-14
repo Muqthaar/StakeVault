@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="84" y1="24" x2="1097" y2="574" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10264A"/>
+      <stop offset="1" stop-color="#285D78"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="322" y1="323" x2="892" y2="498" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBBF5A"/>
+      <stop offset="1" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" rx="32" fill="url(#sky)"/>
+  <circle cx="938" cy="142" r="63" fill="#FFD978"/>
+  <circle cx="938" cy="142" r="105" stroke="#FFD978" stroke-opacity=".15" stroke-width="2"/>
+  <circle cx="938" cy="142" r="145" stroke="#FFD978" stroke-opacity=".1" stroke-width="2"/>
+  <path d="M0 400c214-79 420-88 618-26 213 67 386 67 582 8v218H0V400Z" fill="#173B4B"/>
+  <path d="m187 390 67-128h545l68 128H187Z" fill="#233D5B" stroke="#8EDBDE" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m280 273-44 105m144-105-31 105m134-105-16 105m120-105-1 105m120-105 14 105" stroke="#9DE4E4" stroke-opacity=".72" stroke-width="5"/>
+  <path d="M240 315h578M221 357h620" stroke="#9DE4E4" stroke-opacity=".58" stroke-width="5"/>
+  <path d="m208 395 326 130m195-130L402 525m472-130L598 525m219-130L792 525" stroke="#E8B955" stroke-opacity=".45" stroke-width="6"/>
+  <path d="M143 526c127-58 251-72 376-43 119 27 214 27 344-6 69-17 132-16 194-1" stroke="#7BC5A5" stroke-width="9" stroke-linecap="round"/>
+  <rect x="836" y="338" width="207" height="145" rx="18" fill="#10263D" stroke="#A9E2D0" stroke-opacity=".6" stroke-width="3"/>
+  <path d="M868 432h34v-25h34v-35h35v-20h35" stroke="#65E3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <circle cx="1020" cy="352" r="7" fill="#FBBF5A"/>
+  <text x="76" y="91" fill="#FFF8E7" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="4">SOLARPULSE MONITOR</text>
+  <text x="81" y="132" fill="#BCE4E9" font-family="Arial,sans-serif" font-size="17">CAMPUS SOLAR · LIVE ENERGY INSIGHTS</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none">
+  <defs>
+    <linearGradient id="background" x1="86" y1="42" x2="1092" y2="574" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101A3A"/>
+      <stop offset="1" stop-color="#174E68"/>
+    </linearGradient>
+    <linearGradient id="route" x1="207" y1="458" x2="991" y2="138" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#56D6D0"/>
+      <stop offset="1" stop-color="#A7F3D0"/>
+    </linearGradient>
+    <filter id="glow" x="143" y="90" width="926" height="438" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="600" rx="32" fill="url(#background)"/>
+  <path d="M66 142H1134M66 300H1134M66 458H1134M290 58V542M600 58V542M910 58V542" stroke="#C9F5F3" stroke-opacity=".09" stroke-width="2"/>
+  <path d="M168 424 345 424 430 336 575 336 672 229 823 229 916 149 1032 149" stroke="#62E4D7" stroke-opacity=".3" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" filter="url(#glow)"/>
+  <path d="M168 424 345 424 430 336 575 336 672 229 823 229 916 149 1032 149" stroke="url(#route)" stroke-dasharray="1 1" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
+  <path d="M168 424 345 424 430 336 575 336 672 229 823 229 916 149 1032 149" stroke="#D8FFF5" stroke-dasharray="2 26" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="168" cy="424" r="22" fill="#0B1830" stroke="#75F0D8" stroke-width="8"/>
+  <circle cx="575" cy="336" r="22" fill="#0B1830" stroke="#75F0D8" stroke-width="8"/>
+  <circle cx="823" cy="229" r="22" fill="#0B1830" stroke="#75F0D8" stroke-width="8"/>
+  <path d="M1032 115c-24.3 0-44 19.7-44 44 0 33 44 76 44 76s44-43 44-76c0-24.3-19.7-44-44-44Zm0 58a14 14 0 1 1 0-28 14 14 0 0 1 0 28Z" fill="#FFCF70"/>
+  <g fill="#E8F7FF" font-family="Arial,sans-serif">
+    <text x="88" y="88" font-size="21" font-weight="700" letter-spacing="4">SMARTROUTE</text>
+    <text x="94" y="474" font-size="16" opacity=".75">CAMPUS SHUTTLE</text>
+    <text x="906" y="205" font-size="16" opacity=".75">NEXT STOP</text>
+  </g>
+  <rect x="82" y="500" width="257" height="48" rx="24" fill="#D6FFF1" fill-opacity=".12"/>
+  <circle cx="111" cy="524" r="7" fill="#61E4C0"/>
+  <text x="132" y="531" fill="#D6FFF1" font-family="Arial,sans-serif" font-size="17">LIVE CAMPUS ROUTE</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="600" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#183A4A"/>
+      <stop offset=".58" stop-color="#34785E"/>
+      <stop offset="1" stop-color="#173E36"/>
+    </linearGradient>
+    <linearGradient id="field" x1="196" y1="564" x2="1024" y2="246" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8DCB62"/>
+      <stop offset="1" stop-color="#D2E68B"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="matrix(0 168 -168 0 927 142)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE9A6" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFE9A6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="600" rx="32" fill="url(#sky)"/>
+  <circle cx="927" cy="142" r="168" fill="url(#sun)"/>
+  <circle cx="927" cy="142" r="54" fill="#F6D887"/>
+  <path d="m0 319 162-115 131 93 141-146 160 154 136-117 124 105 145-127 201 143v132H0V319Z" fill="#244C43" fill-opacity=".74"/>
+  <path d="M0 369c193-73 348-71 568-13 218 58 406 52 632-25v269H0V369Z" fill="#317451"/>
+  <path d="M0 445c214-76 424-89 635-39 195 46 389 35 565-17v211H0V445Z" fill="#49874B"/>
+  <path d="M-23 606c156-160 345-228 574-226 229 2 422 70 672 220" stroke="url(#field)" stroke-width="35"/>
+  <path d="M72 606c152-125 317-179 489-177 191 1 363 55 551 167M224 606c125-93 244-134 360-134 151 0 283 39 414 118M401 606c70-44 130-64 185-64 94 0 174 19 252 57" stroke="#C3E878" stroke-opacity=".68" stroke-width="8"/>
+  <path d="M674 267v130m-28-102 28-28 28 28m-56 32 28-28 28 28" stroke="#D7F2B1" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle cx="674" cy="263" r="15" fill="#C5F28C"/>
+  <path d="M674 397v37" stroke="#D7F2B1" stroke-linecap="round" stroke-width="9"/>
+  <g fill="#F4FFE7" font-family="Arial,sans-serif">
+    <text x="82" y="88" font-size="21" font-weight="700" letter-spacing="4">FARMSENSE</text>
+    <text x="84" y="126" font-size="16" opacity=".82">SMART IRRIGATION · HEALTHIER CROPS</text>
+  </g>
+  <rect x="84" y="480" width="218" height="72" rx="18" fill="#123B34" fill-opacity=".78" stroke="#D7F2B1" stroke-opacity=".28"/>
+  <circle cx="116" cy="516" r="8" fill="#BCEB72"/>
+  <text x="137" y="513" fill="#F4FFE7" font-family="Arial,sans-serif" font-size="15" opacity=".8">SOIL MOISTURE</text>
+  <text x="137" y="536" fill="#F4FFE7" font-family="Arial,sans-serif" font-size="19" font-weight="700">OPTIMAL</text>
+</svg>
