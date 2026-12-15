@@ -437,49 +437,6 @@ The following deployment considerations should be addressed before operating Sta
 
 Simulated valuations, project backing totals, and leaderboards are educational indicators. They are not financial advice, investment recommendations, or predictions of actual financial performance.
 
----
-
-## Project Structure
-
-```text
-StakeVault/
-│
-├── .github/
-│   └── workflows/
-│
-├── docs/
-│   ├── POSTGRES_MIGRATION.md
-│   └── screenshots/
-│
-├── prisma/
-│   ├── migrations/
-│   ├── postgresql/
-│   └── schema.prisma
-│
-├── public/
-│   └── project-images/
-│
-├── src/
-│   ├── app/
-│   ├── actions/
-│   ├── components/
-│   ├── lib/
-│   └── scripts/
-│
-├── .env.example
-├── .gitignore
-├── next.config.ts
-├── package.json
-├── package-lock.json
-├── README.md
-├── tsconfig.json
-└── vitest.config.ts
-```
-
-*The tree highlights the main project areas; individual files and additional directories are omitted for readability.*
-
----
-
 ## Screenshots
 
 Add screenshots of the actual application to `docs/screenshots/` to showcase its interface.
