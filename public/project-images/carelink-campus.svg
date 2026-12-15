@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none">
+  <defs>
+    <linearGradient id="background" x1="70" y1="36" x2="1123" y2="581" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12314E"/>
+      <stop offset="1" stop-color="#176C70"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="470" y1="179" x2="737" y2="431" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8CE8D3"/>
+      <stop offset="1" stop-color="#4BC2BA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" rx="32" fill="url(#background)"/>
+  <circle cx="1000" cy="115" r="170" fill="#75D7C6" fill-opacity=".08"/>
+  <circle cx="179" cy="514" r="195" fill="#8EDBCB" fill-opacity=".07"/>
+  <path d="M111 457h198l65-107 69 151 80-192 82 148h113l68-104 61 104h255" stroke="#7CD8CA" stroke-opacity=".28" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <rect x="406" y="130" width="388" height="357" rx="34" fill="#F1FFFC" fill-opacity=".96"/>
+  <rect x="456" y="185" width="288" height="55" rx="16" fill="#D9F5F0"/>
+  <circle cx="489" cy="212" r="11" fill="#28A89B"/>
+  <path d="M515 207h190M515 220h124" stroke="#2B6D70" stroke-linecap="round" stroke-width="7"/>
+  <path d="M600 393s-105-58-105-134c0-34 25-59 58-59 20 0 39 12 47 30 9-18 28-30 48-30 33 0 58 25 58 59 0 76-106 134-106 134Z" fill="url(#heart)"/>
+  <path d="M543 305h35l16-30 22 60 17-34h32" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"/>
+  <circle cx="356" cy="204" r="28" fill="#F4CF82"/>
+  <path d="M343 204h26m-13-13v26" stroke="#315B5F" stroke-linecap="round" stroke-width="6"/>
+  <circle cx="843" cy="354" r="26" fill="#F4CF82"/>
+  <path d="M832 354h22m-11-11v22" stroke="#315B5F" stroke-linecap="round" stroke-width="6"/>
+  <text x="77" y="83" fill="#F2FFFC" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="4">CARELINK CAMPUS</text>
+  <text x="79" y="120" fill="#BFEAE4" font-family="Arial,sans-serif" font-size="17">WELLBEING RESOURCES · CLEAR PATHS TO SUPPORT</text>
+  <rect x="472" y="438" width="255" height="32" rx="16" fill="#D9F5F0"/>
+  <text x="493" y="460" fill="#28666A" font-family="Arial,sans-serif" font-size="14" font-weight="700">CAMPUS SUPPORT DIRECTORY</text>
+</svg>

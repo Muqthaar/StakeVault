@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none">
+  <defs>
+    <linearGradient id="background" x1="76" y1="42" x2="1110" y2="579" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#202B62"/>
+      <stop offset="1" stop-color="#7045A3"/>
+    </linearGradient>
+    <linearGradient id="book" x1="340" y1="211" x2="865" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7C96A"/>
+      <stop offset="1" stop-color="#F6A56D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" rx="32" fill="url(#background)"/>
+  <circle cx="1012" cy="104" r="170" fill="#E5C8FF" fill-opacity=".08"/>
+  <circle cx="153" cy="522" r="202" fill="#B3D8FF" fill-opacity=".08"/>
+  <path d="M142 417h204l74-84 78 46 92-132 73 79 92-48 83 105h222" stroke="#B8AAFF" stroke-opacity=".45" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="332" y="192" width="536" height="251" rx="25" fill="url(#book)"/>
+  <path d="M600 216v197" stroke="#5A397E" stroke-opacity=".33" stroke-width="7"/>
+  <path d="M386 254h157m-157 36h143m-143 36h119m165-72h144m-144 36h128m-128 36h105" stroke="#583C77" stroke-opacity=".64" stroke-linecap="round" stroke-width="9"/>
+  <path d="m542 161 31 31h-62l31-31Zm110 0 31 31h-62l31-31Z" fill="#D9CAFF"/>
+  <circle cx="600" cy="131" r="47" fill="#F3E8FF"/>
+  <path d="M582 132h36m-18-18v36" stroke="#8051C4" stroke-linecap="round" stroke-width="9"/>
+  <rect x="460" y="380" width="280" height="51" rx="18" fill="#FFF8E8"/>
+  <text x="495" y="413" fill="#62427C" font-family="Arial,sans-serif" font-size="17" font-weight="700">LEARN · PRACTISE · SHARE</text>
+  <text x="78" y="83" fill="#FBF8FF" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="4">SKILLSPRING LABS</text>
+  <text x="80" y="122" fill="#DCD1F8" font-family="Arial,sans-serif" font-size="17">PEER LEARNING · PRACTICAL CAMPUS SKILLS</text>
+</svg>

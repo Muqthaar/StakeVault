@@ -1,0 +1,427 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String         @id @default(cuid())
+  name              String
+  email             String         @unique
+  passwordHash      String
+  role              String         @default("MEMBER")
+  expertStatus      String         @default("NONE")
+  tokenVersion      Int            @default(0)
+  emailVerifiedAt   DateTime?
+  domain            String?
+  expertise         String?
+  bio               String?
+  workshopRatePaise Int?
+  institution       String?
+  userType          String         @default("PUBLIC")
+  facultyVerifiedAt DateTime?
+  isActive          Boolean        @default(true)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  wallet            Wallet?
+  expertProfile     ExpertProfile?
+  projects          Project[]      @relation("OwnedProjects")
+  transactions      Transaction[]
+  holdings          Holding[]
+  notifications     Notification[]
+  evaluations       Evaluation[]
+  verificationTokens VerificationToken[]
+  ledgerEntries     LedgerEntry[]
+  watchlist         Watchlist[]
+  comments          Comment[]
+  reports           Report[]       @relation("ReportReporter")
+  resolvedReports   Report[]       @relation("ReportResolver")
+  auditLogs         AuditLog[]     @relation("AuditActor")
+  timeOffers        TimeOffer[]
+  recurringPledges  RecurringPledge[]
+  portfolioSnapshots PortfolioSnapshot[]
+  assignedProjects  Project[]      @relation("FacultyAssignment")
+  verifiedProjects  Project[]      @relation("FacultyVerification")
+  files             File[]
+}
+
+model VerificationToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model ExpertProfile {
+  id                 String  @id @default(cuid())
+  userId             String  @unique
+  user               User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  domain             String
+  expertise          String
+  bio                String
+  yearsExperience    Int     @default(0)
+  workshopRatePaise  Int     @default(0)
+  availability       String  @default("Open to mentoring")
+  isAvailable        Boolean @default(true)
+}
+
+model Wallet {
+  id                  String @id @default(cuid())
+  userId              String @unique
+  user                User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  balancePaise        Int    @default(0)
+  initialBalancePaise Int    @default(0)
+}
+
+model Project {
+  id                    String             @id @default(cuid())
+  slug                  String             @unique
+  ownerId               String
+  owner                 User               @relation("OwnedProjects", fields: [ownerId], references: [id])
+  title                 String
+  category              String
+  stage                 String
+  status                String             @default("PENDING")
+  problem               String
+  solution              String
+  targetUsers           String
+  description           String
+  uniqueValue           String
+  useCases              String
+  risks                 String
+  imageGradient         String
+  imageUrl              String?
+  coverImageUrl         String?
+  galleryMediaUrls      String?
+  projectVideoUrl       String?
+  accent                String
+  unitValuePaise        Int
+  totalUnits            Int                @default(1000)
+  soldUnits             Int                @default(0)
+  score                 Int                @default(0)
+  fundingGoalPaise      Int                @default(0)
+  proposedUnitValuePaise Int?
+  minUnitsPerInvestor   Int                @default(1)
+  deadline              DateTime?
+  useOfFunds            String             @default("[]")
+  backerPerks           String?
+  tagline               String?
+  projectType           String             @default("IDEA")
+  facultyVerified       Boolean            @default(false)
+  facultyVerifiedById   String?
+  facultyAssigneeId     String?
+  facultyVerifier       User?              @relation("FacultyVerification", fields: [facultyVerifiedById], references: [id], onDelete: SetNull)
+  facultyAssignee       User?              @relation("FacultyAssignment", fields: [facultyAssigneeId], references: [id], onDelete: SetNull)
+  viewCount             Int                @default(0)
+  reviewerNote          String?
+  draftData             String?
+  investmentMode        String             @default("MONEY")
+  timeCommitmentHours   Int?
+  mentorSupportNeeded   String?
+  idProofUrl            String?
+  professorName         String?
+  professorRole         String?
+  professorOrganisation String?
+  professorEmail        String?
+  professorPhone        String?
+  githubUrl             String?
+  demoUrl               String?
+  reportUrl             String?
+  pitchUrl              String?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  members               ProjectMember[]
+  milestones            Milestone[]
+  updates               ProjectUpdate[]
+  transactions          Transaction[]
+  holdings              Holding[]
+  evaluations           Evaluation[]
+  performance           PerformancePoint[]
+  assets                ProjectAsset[]
+  watchlist             Watchlist[]
+  comments              Comment[]
+  timeOffers            TimeOffer[]
+  recurringPledges      RecurringPledge[]
+  portfolioSnapshots    PortfolioSnapshot[]
+  views                 ProjectView[]
+
+  @@index([status, createdAt])
+  @@index([category, status])
+  @@index([deadline, status])
+}
+
+model ProjectMember {
+  id                String  @id @default(cuid())
+  projectId         String
+  project           Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name              String
+  role              String
+  age               Int?
+  idVerified        Boolean @default(false)
+  department        String?
+  rollNumber        String?
+  email             String?
+  occupation        String?
+  highestEducation  String?
+  organisation      String?
+  idProofUrl        String?
+  idProofFileId     String?
+  idProofFile       File?   @relation("MemberIdProof", fields: [idProofFileId], references: [id], onDelete: SetNull)
+  bio               String
+}
+
+model Milestone {
+  id          String  @id @default(cuid())
+  projectId   String
+  project     Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  done        Boolean @default(false)
+  sortOrder   Int     @default(0)
+  targetDate  DateTime?
+  completedAt DateTime?
+  proofFileId String?
+  proofFile   File?   @relation("MilestoneProof", fields: [proofFileId], references: [id], onDelete: SetNull)
+  proofUrl    String?
+  verifiedByAdmin Boolean @default(false)
+}
+
+model ProjectUpdate {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  createdAt DateTime @default(now())
+}
+
+model Transaction {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId      String
+  project        Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  units          Int
+  unitPricePaise Int
+  totalPaise     Int
+  supportType    String   @default("MONEY")
+  timeHours      Int      @default(0)
+  note           String?
+  createdAt      DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([projectId, createdAt])
+}
+
+model Holding {
+  id            String  @id @default(cuid())
+  userId        String
+  user          User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId     String
+  project       Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  units         Int
+  avgPricePaise Int
+  investedPaise Int
+
+  @@unique([userId, projectId])
+}
+
+model Evaluation {
+  id             String   @id @default(cuid())
+  projectId      String
+  project        Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  adminId        String
+  admin          User     @relation(fields: [adminId], references: [id])
+  score          Int
+  feedback       String
+  unitValuePaise Int
+  createdAt      DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, read, createdAt])
+}
+
+model PerformancePoint {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  label     String
+  value     Int
+  reason    String   @default("ADMIN_UPDATE")
+  createdAt DateTime @default(now())
+}
+
+model File {
+  id                String         @id @default(cuid())
+  ownerId           String
+  owner             User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  kind              String
+  mimeType          String
+  sizeBytes         Int
+  storageKey        String         @unique
+  isPrivate         Boolean        @default(true)
+  createdAt         DateTime       @default(now())
+  projectAssets     ProjectAsset[]
+  memberProofs      ProjectMember[] @relation("MemberIdProof")
+  milestoneProofs   Milestone[]    @relation("MilestoneProof")
+}
+
+model ProjectAsset {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  fileId    String  @unique
+  file      File    @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  kind      String
+  sortOrder Int     @default(0)
+
+  @@index([projectId, kind, sortOrder])
+}
+
+model LedgerEntry {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  type              String
+  amountPaise       Int
+  balanceAfterPaise Int
+  refType           String?
+  refId             String?
+  createdAt         DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([refType, refId])
+}
+
+model Watchlist {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, projectId])
+}
+
+model Comment {
+  id        String    @id @default(cuid())
+  projectId String
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentId  String?
+  parent    Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: SetNull)
+  replies   Comment[] @relation("CommentReplies")
+  body      String
+  isQuestion Boolean  @default(false)
+  status    String    @default("VISIBLE")
+  createdAt DateTime  @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+model Report {
+  id           String   @id @default(cuid())
+  reporterId   String
+  reporter     User     @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  targetType   String
+  targetId     String
+  reason       String
+  status       String   @default("OPEN")
+  resolvedById String?
+  resolvedBy   User?    @relation("ReportResolver", fields: [resolvedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+
+  @@index([targetType, targetId])
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  targetType String
+  targetId   String
+  before     String?
+  after      String?
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  @@index([targetType, targetId, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model TimeOffer {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  hours     Int
+  message   String
+  status    String   @default("PENDING")
+  responseMessage String?
+  respondedAt DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([projectId, status, createdAt])
+}
+
+model ProjectView {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  viewedAt  DateTime @default(now())
+
+  @@index([projectId, viewedAt])
+}
+
+model RecurringPledge {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId    String
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  unitsPerRun  Int
+  intervalDays Int
+  nextRunAt    DateTime
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  @@index([active, nextRunAt])
+}
+
+model PortfolioSnapshot {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId     String?
+  project       Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  takenAt       DateTime @default(now())
+  valuePaise    Int
+  investedPaise Int
+
+  @@index([userId, takenAt])
+}
